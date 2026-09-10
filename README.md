@@ -4,16 +4,16 @@ Desenvolvedor Front-End e Back-End.
 
 ## Tecnologias
 - HTML
-- CSS
+- PhP
 - JavaScript
-- Java
+- React
 - Python
   
 
 ## Projetos
-- Loja Virtual
 - Sistema de Login
 - Portfólio Pessoal
 
 ## Contato
-- Email: guilhermerocha1401@gmail.com
+- Email: guilhermexweb@gmail.com
+- Discord: guihx07
