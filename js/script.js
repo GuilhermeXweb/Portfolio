@@ -1,76 +1,68 @@
-function irProjetos(){
-
+function irProjetos() {
   document
     .getElementById("projetos")
     .scrollIntoView({
-      behavior:"smooth"
+      behavior: "smooth"
     });
 }
 
-Swal.fire({
+function configurarMenuMobile() {
+  const botaoMenu = document.getElementById("menu-toggle");
+  const navegacao = document.getElementById("primary-navigation");
 
-    title: 'Bem-vindo 🚀',
-    text: 'Digite seu nome:',
+  function fecharMenu() {
+    botaoMenu.setAttribute("aria-expanded", "false");
+    botaoMenu.setAttribute("aria-label", "Abrir menu");
+    navegacao.classList.remove("is-open");
+  }
 
-    input: 'text',
-    inputPlaceholder: 'Seu nome aqui',
+  botaoMenu.addEventListener("click", () => {
+    const menuAberto = botaoMenu.getAttribute("aria-expanded") === "true";
 
-    background: '#050505',
-    color: '#ffffff',
+    botaoMenu.setAttribute("aria-expanded", String(!menuAberto));
+    botaoMenu.setAttribute("aria-label", menuAberto ? "Abrir menu" : "Fechar menu");
+    navegacao.classList.toggle("is-open", !menuAberto);
+  });
 
-    confirmButtonText: 'Entrar',
+  navegacao.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", fecharMenu);
+  });
 
-    customClass: {
-    confirmButton: 'btn-neon'
-    },
+  document.addEventListener("keydown", (evento) => {
+    if (evento.key === "Escape") {
+      fecharMenu();
+    }
+  });
+}
 
-    buttonsStyling: false,
+function configurarTema() {
+    const botaoTema = document.getElementById("theme-toggle");
+    const temaSalvo = localStorage.getItem("portfolioTheme");
+    const temaInicial = temaSalvo === "light" ? "light" : "dark";
 
-    backdrop: `
-    rgba(0,0,0,0.85)
-     `,
+    function aplicarTema(tema) {
+      const temaClaro = tema === "light";
 
-    allowOutsideClick: false
+      document.documentElement.dataset.theme = tema;
+      botaoTema.setAttribute("aria-pressed", String(temaClaro));
+      botaoTema.setAttribute(
+        "aria-label",
+        temaClaro ? "Ativar tema escuro" : "Ativar tema claro"
+      );
+      botaoTema.querySelector(".theme-toggle-icon").innerHTML = temaClaro
+        ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"></path></svg>'
+        : '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>';
+      botaoTema.querySelector(".theme-toggle-label").textContent = temaClaro ? "Escuro" : "Claro";
+    }
 
-    }).then((result) => {
+    aplicarTema(temaInicial);
+    botaoTema.addEventListener("click", () => {
+      const novoTema = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
 
-        let nome = result.value;
+      localStorage.setItem("portfolioTheme", novoTema);
+      aplicarTema(novoTema);
+    });
+}
 
-        if(nome && nome.trim() !== "") {
-
-            Swal.fire({
-
-              title: `Olá, ${nome}! 🚀`,
-              text: 'Seja bem-vindo ao meu portfólio',
-
-              icon: 'success',
-
-              background: '#050505',
-              color: '#ffffff',
-
-              customClass: {
-                confirmButton: 'btn-neon'
-              },
-
-               buttonsStyling: false
-
-              });
-
-       } else {
-           Swal.fire({
-             title: 'Bem-vindo 🚀',
-             text: 'Aproveite o site',
-             background: '#050505',
-             color: '#ffffff',
-
-             customClass: {
-                confirmButton: 'btn-neon'
-              },
-
-              buttonsStyling: false
-
-           });
-
-           }
-
-        });
+configurarTema();
+configurarMenuMobile();
