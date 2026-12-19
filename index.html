@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="pt-BR" data-theme="dark">
 <head>
 
@@ -168,6 +168,13 @@
           <p>
             Primeiro trabalho publicado na web. Conheça o projeto online.
           </p>
+          <details class="project-details">
+            <summary>Ver descrição detalhada</summary>
+            <div class="project-details-content">
+              <p>Projeto web publicado, criado como uma experiência sobre jogos.</p>
+              <p><strong>Tecnologias:</strong> HTML e CSS.</p>
+            </div>
+          </details>
           <a class="project-link" href="https://trabalho-gamezone.vercel.app" target="_blank" rel="noopener noreferrer">
             Acessar projeto <span aria-hidden="true">↗</span>
           </a>
@@ -176,29 +183,7 @@
 
       </article>
 
-      <article class="card">
-
-        <div class="card-image project-preview project-preview-curriculum">
-          <span class="project-preview-label">PROJETO PUBLICADO</span>
-          <span class="project-preview-title">Currículo Web</span>
-          <span class="project-preview-mark" aria-hidden="true">CV</span>
-        </div>
-
-        <div class="card-content">
-
-          <p class="project-type">Apresentação profissional</p>
-          <h3>Currículo Web</h3>
-
-          <p>
-            Currículo apresentado em formato de site. Acesse para conferir.
-          </p>
-          <a class="project-link" href="https://curriculoxweb.vercel.app" target="_blank" rel="noopener noreferrer">
-            Acessar projeto <span aria-hidden="true">↗</span>
-          </a>
-
-        </div>
-
-      </article>
+      
 
       <article class="card">
 
@@ -216,6 +201,13 @@
           <p>
             Projeto em PHP que consulta a PokéAPI e exibe informações dos Pokémon. Disponível para explorar pelo código-fonte.
           </p>
+          <details class="project-details">
+            <summary>Ver descrição detalhada</summary>
+            <div class="project-details-content">
+              <p>A aplicação consulta a PokéAPI e exibe informações de Pokémon. O repositório permite explorar a implementação.</p>
+              <p><strong>Tecnologias:</strong> PHP e PokéAPI.</p>
+            </div>
+          </details>
           <a class="project-link" href="https://github.com/GuilhermeXweb/PokeDex" target="_blank" rel="noopener noreferrer">
             Ver código <span aria-hidden="true">↗</span>
           </a>
@@ -240,6 +232,13 @@
           <p>
             Catálogo de produtos com componentes e carrinho de compras.
           </p>
+          <details class="project-details">
+            <summary>Ver descrição detalhada</summary>
+            <div class="project-details-content">
+              <p>Estudo de interface para catálogo de produtos, organizado em componentes e com carrinho de compras.</p>
+              <p><strong>Tecnologias:</strong> React e Vite.</p>
+            </div>
+          </details>
           <div class="project-actions">
             <a class="project-link" href="https://stackblitz.com/edit/vitejs-vite-y2lhmft3" target="_blank" rel="noopener noreferrer">
               Experimentar <span aria-hidden="true">↗</span>
@@ -248,6 +247,37 @@
               Ver código <span aria-hidden="true">↗</span>
             </a>
           </div>
+
+        </div>
+
+      </article>
+
+      <article class="card">
+
+        <div class="card-image project-preview project-preview-menugo">
+          <span class="project-preview-label">PROJETO PUBLICADO</span>
+          <span class="project-preview-title">Menu Go</span>
+          <span class="project-preview-mark" aria-hidden="true">MENU</span>
+        </div>
+
+        <div class="card-content">
+
+          <p class="project-type">Cardápio digital</p>
+          <h3>Menu Go</h3>
+
+          <p>
+            Uma experiência prática para explorar um cardápio digital. Acesse o projeto online.
+          </p>
+          <details class="project-details">
+            <summary>Ver descrição detalhada</summary>
+            <div class="project-details-content">
+              <p>Projeto publicado de cardápio digital. Acesse a demonstração para conhecer a navegação e os recursos disponíveis.</p>
+              <p><strong>Tecnologias:</strong> React, TypeScript, Node.js, MongoDB, Express e Tailwind CSS.</p>
+            </div>
+          </details>
+          <a class="project-link" href="https://menu-go-orpin.vercel.app/" target="_blank" rel="noopener noreferrer">
+            Acessar projeto <span aria-hidden="true">↗</span>
+          </a>
 
         </div>
 
@@ -265,7 +295,9 @@
       Contato
     </h2>
 
-  <div class="contact-links" aria-label="Outras formas de contato">
+  <p class="contact-intro">Tem um projeto ou uma oportunidade? Entre em contato por um dos canais abaixo.</p>
+
+  <div class="contact-links" aria-label="Canais de contato">
     <a href="https://github.com/GuilhermeXweb/" target="_blank" rel="noopener noreferrer">
       <span class="contact-link-icon" aria-hidden="true">GH</span>
       GitHub
@@ -286,36 +318,8 @@
     </a>
   </div>
 
-  <form class="contact-form"
-     action="https://formsubmit.co/guilhermexweb@gmail.com"
-     method="POST">
-
-    <input
-    type="text"
-    name="nome"
-    placeholder="Seu Nome"
-    required
-    class="input">
-
-    <input
-    type="email"
-    name="email"
-    placeholder="Seu Email"
-    required
-    class="input">
-
-    <textarea
-    name="mensagem"
-    placeholder="Sua Mensagem"
-    required
-    class="input"></textarea>
-
-    <button type="submit" class="btn-primary">
-        Enviar Mensagem
-    </button>
-  </form>
   <footer>
-    © 2026 Guilherme Rocha
+    © <span id="current-year"></span> Guilherme Rocha
   </footer>
 
 
@@ -323,3 +327,4 @@
 
 </body>
 </html>
+

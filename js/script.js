@@ -64,5 +64,50 @@ function configurarTema() {
     });
 }
 
+function configurarDetalhesProjetos() {
+  document.querySelectorAll(".project-details").forEach((detalhe) => {
+    const resumo = detalhe.querySelector("summary");
+    const conteudo = detalhe.querySelector(".project-details-content");
+
+    resumo.addEventListener("click", (evento) => {
+      evento.preventDefault();
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        detalhe.open = !detalhe.open;
+        return;
+      }
+
+      if (detalhe.open) {
+        const altura = conteudo.getBoundingClientRect().height;
+        const animacao = conteudo.animate(
+          [{ height: `${altura}px`, opacity: 1 }, { height: "0px", opacity: 0 }],
+          { duration: 240, easing: "cubic-bezier(.4, 0, .2, 1)" }
+        );
+        animacao.onfinish = () => {
+          detalhe.open = false;
+          conteudo.style.height = "";
+          conteudo.style.opacity = "";
+        };
+      } else {
+        detalhe.open = true;
+        const altura = conteudo.getBoundingClientRect().height;
+        conteudo.animate(
+          [{ height: "0px", opacity: 0 }, { height: `${altura}px`, opacity: 1 }],
+          { duration: 280, easing: "cubic-bezier(.2, .8, .2, 1)" }
+        );
+      }
+    });
+  });
+}
+
+function atualizarAnoRodape() {
+  const elementoAno = document.getElementById("current-year");
+  if (elementoAno) {
+    elementoAno.textContent = new Date().getFullYear();
+  }
+}
+
 configurarTema();
 configurarMenuMobile();
+configurarDetalhesProjetos();
+atualizarAnoRodape();
